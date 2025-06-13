@@ -1,0 +1,91 @@
+#!/bin/bash
+
+TEMPERATURE=${TEMPERATURE:-"0.0"}
+
+cd /path/to/vllm/benchmarks
+# unset PYTHONPATH
+python benchmark_serving.py \
+    --backend openai-chat \
+    --endpoint /v1/chat/completions \
+    --dataset-name random \
+    --trust-remote-code \
+    --ignore-eos \
+    --host ${OPENAI_API_SERVER_HOST} \
+    --port ${1:-"8000"} \
+    --model ${MODEL_PATH} \
+    --served-model-name auto \
+    --temperature ${TEMPERATURE} \
+    --random-input-len 4096 \
+    --random-output-len 12 \
+    --num-prompts 1 \
+    --metric-percentiles "50,90,99" \
+    --profile
+
+
+diff --git a/vllm_ascend/worker/model_runner_v1.py b/vllm_ascend/worker/model_runner_v1.py
+index c000410..062edb4 100644
+--- a/vllm_ascend/worker/model_runner_v1.py
++++ b/vllm_ascend/worker/model_runner_v1.py
+@@ -36,6 +36,7 @@ from vllm.attention import AttentionType, get_attn_backend
+ from vllm.attention.layer import Attention
+ from vllm.config import CompilationLevel, VllmConfig
+ from vllm.distributed import get_tensor_model_parallel_world_size
++from vllm.distributed.kv_transfer import has_kv_transfer_group
+ from vllm.distributed.parallel_state import get_dp_group, get_pp_group
+ from vllm.forward_context import set_forward_context
+ from vllm.inputs import INPUT_REGISTRY
+@@ -1197,8 +1198,13 @@ class NPUModelRunner(LoRAModelRunnerMixin):
+         # maximum num_tokens.
+         num_reqs = self.scheduler_config.max_num_seqs
+         num_tokens = self.max_num_tokens
+-        min_tokens_per_req = num_tokens // num_reqs
++        # TODO: Decoding doesn't need `max_num_tokens` for profiles; just set
++        # `max_num_seqs`.  However, for MTP, this might require adjustment.
++        if has_kv_transfer_group() and \
++            self.vllm_config.kv_transfer_config.is_kv_consumer:
++            num_tokens = num_reqs
+ 
++        min_tokens_per_req = num_tokens // num_reqs
+         num_scheduled_tokens_list = [min_tokens_per_req] * num_reqs
+         num_scheduled_tokens_list[-1] += num_tokens % num_reqs
+         assert sum(num_scheduled_tokens_list) == num_tokens
+@@ -1217,7 +1223,7 @@ class NPUModelRunner(LoRAModelRunnerMixin):
+         ]
+ 
+         # Trigger compilation for general shape.
+-        hidden_states = self._dummy_run(self.max_num_tokens)
++        hidden_states = self._dummy_run(num_tokens)
+ 
+         if get_pp_group().is_last_rank:
+             hidden_states = hidden_states[logit_indices]
+
+
+diff --git a/vllm/distributed/kv_transfer/kv_connector/v1/shared_storage_connector.py b/vllm/distributed/kv_transfer/kv_connector/v1/shared_storage_connector.py
+index f86b92692..8d859f4f4 100644
+--- a/vllm/distributed/kv_transfer/kv_connector/v1/shared_storage_connector.py
++++ b/vllm/distributed/kv_transfer/kv_connector/v1/shared_storage_connector.py
+@@ -12,7 +12,7 @@ from vllm.config import VllmConfig
+ from vllm.distributed.kv_transfer.kv_connector.v1.base import (
+     KVConnectorBase_V1, KVConnectorMetadata, KVConnectorRole)
+ from vllm.logger import init_logger
+-from vllm.v1.attention.backends.mla.common import MLACommonMetadata
++# from vllm.v1.attention.backends.mla.common import MLACommonMetadata
+ from vllm.v1.core.sched.output import SchedulerOutput
+ 
+ if TYPE_CHECKING:
+@@ -98,6 +98,7 @@ class SharedStorageConnector(KVConnectorBase_V1):
+             The number of elements in kv_caches and layer_names should be 
+             the same.
+         """
++        return
+         attn_metadata = forward_context.attn_metadata
+ 
+         def inject_kv_into_layer(
+@@ -247,6 +248,7 @@ class SharedStorageConnector(KVConnectorBase_V1):
+         # NOTE: in current v1 scheduler, the num_computed_tokens is aligned
+         # with the block granularity. And it expects the returned blocks and
+         # num_computed_tokens to also be aligned with the block granularity.
++        return len(request.prompt_token_ids) - 1, False
+         if not self._found_match_for_request(request):
+             return 0, False
+
