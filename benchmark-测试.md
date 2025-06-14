@@ -1,6 +1,12 @@
+不重新安装vllm/vllm-ascend 方法
+export VLLM_VERSION=0.9.1
+export PYTHONPATH=/mnt/deepseek/cy/v0.9.1/vllm:/mnt/deepseek/v0.9.1/vllm-ascend:$PYTHONPATH
+
+
 #!/bin/bash
 
 TEMPERATURE=${TEMPERATURE:-"0.0"}
+
 
 cd /path/to/vllm/benchmarks
 # unset PYTHONPATH
