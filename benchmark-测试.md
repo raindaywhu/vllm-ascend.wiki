@@ -1,16 +1,22 @@
 #run master
+
 export VLLM_ENABLE_MC2=1
+
 export VLLM_USE_V1=1
+
 export TASK_QUEUE_ENABLE=1
 
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
+
 source /usr/local/Ascend/nnal/atb/set_env.sh
 
 
 export VLLM_VERSION=0.9.0
 MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
 
+
 rm -rf .torchair_cache
+
 vllm serve --model=$MODEL_PATH \
     --load-format=prefetch_auto \
     --quantization ascend \
@@ -34,13 +40,13 @@ vllm serve --model=$MODEL_PATH \
 disown
 
 #run slave
+
 export VLLM_ENABLE_MC2=1
 export VLLM_USE_V1=1
 export TASK_QUEUE_ENABLE=1
 
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 source /usr/local/Ascend/nnal/atb/set_env.sh
-
 
 export VLLM_VERSION=0.9.0
 # MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
@@ -72,6 +78,8 @@ vllm serve --model=$MODEL_PATH \
 disown
 
 #run single
+
+
 cat /mnt/deepseek/gxy/2-script/run_single_0630.sh 
 export VLLM_ENABLE_MC2=1
 export VLLM_USE_V1=1
