@@ -1,3 +1,41 @@
+#cat /mnt/deepseek/gxy/2-script/run_single_0630.sh 
+export VLLM_ENABLE_MC2=1
+export VLLM_USE_V1=1
+export TASK_QUEUE_ENABLE=1
+
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+source /usr/local/Ascend/nnal/atb/set_env.sh
+
+export ASCEND_LAUNCH_BLOCKING=0
+export VLLM_VERSION=0.9.0
+# MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
+MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
+
+rm -rf .torchair_cache
+nohup python -m vllm.entrypoints.openai.api_server --model=$MODEL_PATH \
+    --load-format=prefetch_auto \
+    --quantization ascend \
+    --served-model-name auto \
+    --trust-remote-code \
+    --distributed-executor-backend=mp \
+    --port 8006 \
+    -tp=8 \
+    -dp=2 \
+    --enable-expert-parallel \
+    --max-num-seqs 24 \
+    --max-model-len 2048 \
+    --max-num-batched-tokens 2048 \
+    --block-size 128 \
+    --no-enable-prefix-caching \
+    --additional-config '{"torchair_graph_config":{"enabled":true,"use_cached_graph":true,"graph_batch_sizes":[24]},"ascend_scheduler_config":{"enabled":true}, "expert_map_path": "/mnt/deepseek/pengyu.zwg/scripts/EPLB/expert_map_dir/GSM8K/expert_maps/delta_gsm8k_temp0.0_16_16.json"}' \
+    --gpu-memory-utilization 0.90 &> single.log &
+disown
+
+
+
+
+
+
 不重新安装vllm/vllm-ascend 方法
 
 export VLLM_VERSION=0.9.1
