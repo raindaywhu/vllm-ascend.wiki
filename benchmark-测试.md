@@ -1,4 +1,85 @@
-#cat /mnt/deepseek/gxy/2-script/run_single_0630.sh 
+#run master
+export VLLM_ENABLE_MC2=1
+export VLLM_USE_V1=1
+export TASK_QUEUE_ENABLE=1
+
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+source /usr/local/Ascend/nnal/atb/set_env.sh
+
+# export TORCH_LOGS="+dynamo"
+# export TORCHDYNAMO_VERBOSE=1
+# export ASCEND_LAUNCH_BLOCKING=1
+
+export VLLM_VERSION=0.9.0
+# MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
+MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
+
+rm -rf .torchair_cache
+vllm serve --model=$MODEL_PATH \
+    --load-format=prefetch_auto \
+    --quantization ascend \
+    --served-model-name auto \
+    --trust-remote-code \
+    --port 8006 \
+    -tp=8 \
+    --data-parallel-size 4 \
+    --data-parallel-size-local 2 \
+    --data-parallel-address 33.213.203.231 \
+    --data-parallel-rpc-port 8003 \
+    --trust-remote-code \
+    --enable-expert-parallel \
+    --max-num-seqs 24 \
+    --max-model-len 4096 \
+    --max-num-batched-tokens 2048 \
+    --block-size 128 \
+    --no-enable-prefix-caching \
+    --additional-config '{"torchair_graph_config":{"enabled":true,"use_cached_graph":true,"graph_batch_sizes":[24]},"ascend_scheduler_config":{"enabled":true}}' \
+    --gpu-memory-utilization 0.90 &> master.log &
+disown
+
+#run slave
+export VLLM_ENABLE_MC2=1
+export VLLM_USE_V1=1
+export TASK_QUEUE_ENABLE=1
+
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+source /usr/local/Ascend/nnal/atb/set_env.sh
+
+# export TORCH_LOGS="+dynamo"
+# export TORCHDYNAMO_VERBOSE=1
+# export ASCEND_LAUNCH_BLOCKING=0
+#
+export VLLM_VERSION=0.9.0
+# MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
+MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
+
+rm -rf .torchair_cache
+vllm serve --model=$MODEL_PATH \
+    --headless \
+    --load-format=prefetch_auto \
+    --quantization ascend \
+    --served-model-name auto \
+    --trust-remote-code \
+    --port 8006 \
+    -tp=8 \
+    --data-parallel-size 4 \
+    --data-parallel-size-local 2 \
+    --data-parallel-rpc-port 8003 \
+    --data-parallel-start-rank 2 \
+    --trust-remote-code \
+    --data-parallel-address 33.213.203.231 \
+    --enable-expert-parallel \
+    --max-num-seqs 24 \
+    --max-model-len 4096 \
+    --max-num-batched-tokens 2048 \
+    --block-size 128 \
+    --no-enable-prefix-caching \
+    --additional-config '{"torchair_graph_config":{"enabled":true,"use_cached_graph":true,"graph_batch_sizes":[24]},"ascend_scheduler_config":{"enabled":true}}' \
+    --gpu-memory-utilization 0.90 &> slave.log &
+disown
+
+#run single
+cat /mnt/deepseek/gxy/2-script/run_single_0630.sh 
 export VLLM_ENABLE_MC2=1
 export VLLM_USE_V1=1
 export TASK_QUEUE_ENABLE=1
