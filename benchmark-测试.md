@@ -6,12 +6,8 @@ export TASK_QUEUE_ENABLE=1
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 source /usr/local/Ascend/nnal/atb/set_env.sh
 
-# export TORCH_LOGS="+dynamo"
-# export TORCHDYNAMO_VERBOSE=1
-# export ASCEND_LAUNCH_BLOCKING=1
 
 export VLLM_VERSION=0.9.0
-# MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
 MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
 
 rm -rf .torchair_cache
@@ -45,10 +41,7 @@ export TASK_QUEUE_ENABLE=1
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 source /usr/local/Ascend/nnal/atb/set_env.sh
 
-# export TORCH_LOGS="+dynamo"
-# export TORCHDYNAMO_VERBOSE=1
-# export ASCEND_LAUNCH_BLOCKING=0
-#
+
 export VLLM_VERSION=0.9.0
 # MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
 MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
@@ -89,7 +82,6 @@ source /usr/local/Ascend/nnal/atb/set_env.sh
 
 export ASCEND_LAUNCH_BLOCKING=0
 export VLLM_VERSION=0.9.0
-# MODEL_PATH=/mnt/deepseek/pengyu.zwg/models/DeepSeek-R1-W8A8-VLLM-5layer
 MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
 
 rm -rf .torchair_cache
@@ -130,7 +122,6 @@ TEMPERATURE=${TEMPERATURE:-"0.0"}
 
 
 cd /path/to/vllm/benchmarks
-# unset PYTHONPATH
 python benchmark_serving.py \
     --backend openai-chat \
     --endpoint /v1/chat/completions \
