@@ -23,16 +23,18 @@ python3 benchmark_serving.py --backend vllm --dataset-name random --random-input
 
 # 3 单机启动
 ```bash
+export HCCL_BUFFSIZE=500
 export HCCL_IF_IP=141.61.39.185
-export GLOO_SOCKET_IFNAME="enp48s3u1u1"
-export TP_SOCKET_IFNAME="enp48s3u1u1"
-export HCCL_SOCKET_IFNAME="enp48s3u1u1"
-
-export OMP_PROC_BIND=false
-export OMP_NUM_THREADS=100
+export GLOO_SOCKET_IFNAME=enp48s3u1u1
+export TP_SOCKET_IFNAME=enp48s3u1u1
+export HCCL_SOCKET_IFNAME=enp48s3u1u1
 
 export VLLM_USE_V1=1
-export VLLM_ENABLE_MC2=1
+# export VLLM_ENABLE_MC2=0
+export ASCEND_LAUNCH_BLOCKING=0
+
+rm -rf ./.torchair_cache/
+rm -rf ./dynamo_*
 
 vllm serve /mnt/nfs/weight/dsv3_w8a8 \
   --host 0.0.0.0 \
@@ -42,14 +44,15 @@ vllm serve /mnt/nfs/weight/dsv3_w8a8 \
   --data-parallel-address 141.61.39.185 \
   --no-enable-prefix-caching \
   --data-parallel-rpc-port 13389 \
-  --max-num-seqs 5 \
+  --max-num-seqs 8 \
   --tensor-parallel-size 4 \
   --served-model-name dsv3 \
   --max-model-len 8192 \
   --max-num-batched-tokens 8192 \
   --trust-remote-code \
+  --enable_expert_parallel \
   --gpu-memory-utilization 0.9 \
-  --additional-config '{"ascend_scheduler_config":{"enabled":true},"torchair_graph_config":{"enabled":true, "enable_multistream_moe":false, "use_cached_graph":false},"expert_tensor_parallel_size":1}'
+  --additional-config '{"ascend_scheduler_config":{"enabled":true},"torchair_graph_config":{"enabled":true, "enable_multistream_moe":false, "use_cached_graph":false},"dynamic_eplb":true}'
 ```
 
 # 4 双机启动 
