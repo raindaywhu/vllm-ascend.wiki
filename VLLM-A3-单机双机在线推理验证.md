@@ -7,7 +7,7 @@ vllm-ascend: v0.9.1-dev
 # 2 单接口请求 & benchmark
 ## 2.1 单接口请求
 ```bash
-curl -X POST -s http://141.61.39.185:8006/v1/completions -H "Content-Type: application/json" -d '{
+curl -X POST -s http://141.61.39.185:20002/v1/completions -H "Content-Type: application/json" -d '{
 "model": "auto",
 "prompt": "San Francisco is a",
 "max_tokens": 10,
@@ -18,7 +18,7 @@ curl -X POST -s http://141.61.39.185:8006/v1/completions -H "Content-Type: appli
 ## 2.2 benchmark 
 ```bash
 cd vllm/benchmarks
-python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 10 --num-prompts 16 --ignore-eos --model auto --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 141.61.39.185 --port 8006 --endpoint /v1/completions --max-concurrency 16 --request-rate 64
+python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 10 --num-prompts 16 --ignore-eos --model auto --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 141.61.39.185 --port 20002 --endpoint /v1/completions --max-concurrency 16 --request-rate 64
 ```
 
 # 3 单机启动
