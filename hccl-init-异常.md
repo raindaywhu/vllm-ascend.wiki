@@ -7,20 +7,32 @@
 
 
 rm -rf /root/ascend/log/debug/*
+
 pkill -9 python
+
 export HCCL_IF_IP=33.213.203.231
+
 export GLOO_SOCKET_IFNAME=bond0
+
 export TP_SOCKET_IFNAME=bond0
+
 export HCCL_SOCKET_IFNAME=bond0
+
 
 ulimit -n
 
 export TASK_QUEUE_ENABLE=1
+
 export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+
 export VLLM_ENABLE_GRAPH_MODE=0
+
 export VLLM_ENABLE_MC2=1
+
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
+
 export HCCL_BUFFSIZE=800
+
 export ASCEND_LAUNCH_BLOCKING=0
 
 export VLLM_TORCH_PROFILER_DIR="/mnt/deepseek/cy/test/profiling"
