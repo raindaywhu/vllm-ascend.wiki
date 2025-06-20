@@ -24,7 +24,7 @@ python3 benchmark_serving.py --backend vllm --dataset-name random --random-input
 # 3 单机启动
 ```bash
 export HCCL_BUFFSIZE=500
-export HCCL_IF_IP=141.61.39.185
+export HCCL_IF_IP=141.61.39.181
 export GLOO_SOCKET_IFNAME=enp48s3u1u1
 export TP_SOCKET_IFNAME=enp48s3u1u1
 export HCCL_SOCKET_IFNAME=enp48s3u1u1
@@ -38,13 +38,14 @@ rm -rf ./dynamo_*
 
 vllm serve /mnt/nfs/weight/dsv3_w8a8 \
   --host 0.0.0.0 \
-  --port 20002 \
+  --port 8006 \
   --data-parallel-size 4  \
   --data-parallel-size-local 4 \
-  --data-parallel-address 141.61.39.185 \
+  --data-parallel-address 141.61.39.181 \
   --no-enable-prefix-caching \
   --data-parallel-rpc-port 13389 \
   --max-num-seqs 8 \
+  --quantization ascend \
   --tensor-parallel-size 4 \
   --served-model-name dsv3 \
   --max-model-len 8192 \
