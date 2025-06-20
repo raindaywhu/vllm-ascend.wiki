@@ -7,10 +7,10 @@ vllm-ascend: v0.9.1-dev
 # 2 单接口请求 & benchmark
 ## 2.1 单接口请求
 ```bash
-curl -X POST -s http://141.61.39.185:20002/v1/completions -H "Content-Type: application/json" -d '{
+curl -X POST -s http://141.61.39.181:8006/v1/completions -H "Content-Type: application/json" -d '{
 "model": "auto",
 "prompt": "San Francisco is a",
-"max_tokens": 10,
+"max_tokens": 120,
 "temperature": 0
 }'
 ``` 
@@ -18,7 +18,7 @@ curl -X POST -s http://141.61.39.185:20002/v1/completions -H "Content-Type: appl
 ## 2.2 benchmark 
 ```bash
 cd vllm/benchmarks
-python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 10 --num-prompts 16 --ignore-eos --model auto --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 141.61.39.185 --port 20002 --endpoint /v1/completions --max-concurrency 16 --request-rate 64
+python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 10 --num-prompts 16 --ignore-eos --model auto --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 141.61.39.181 --port 8006 --endpoint /v1/completions --max-concurrency 16 --request-rate 64
 ```
 
 # 3 单机启动
@@ -58,15 +58,14 @@ vllm serve /mnt/nfs/weight/dsv3_w8a8 \
 # 4 双机启动 
 ## 4.1 master
 ```bash
+
+export HCCL_BUFFSIZE=500
 export VLLM_ENABLE_MC2=1
 export VLLM_USE_V1=1
 export TASK_QUEUE_ENABLE=1
 export GLOO_SOCKET_IFNAME=enp48s3u1u1
 export TP_SOCKET_IFNAME=enp48s3u1u1
 export HCCL_SOCKET_IFNAME=enp48s3u1u1
-
-source /usr/local/Ascend/ascend-toolkit/set_env.sh
-source /usr/local/Ascend/nnal/atb/set_env.sh
 
 export ASCEND_LAUNCH_BLOCKING=0
 export VLLM_VERSION=0.9.0
@@ -81,7 +80,7 @@ vllm serve --model=$MODEL_PATH \
     --trust-remote-code \
     --port 8006 \
     -tp=1 \
-    --data-parallel-size 64 \
+    --data-parallel-size 32 \
     --data-parallel-size-local 16 \
     --data-parallel-address 141.61.39.181 \
     --data-parallel-rpc-port 8003 \
@@ -98,16 +97,13 @@ vllm serve --model=$MODEL_PATH \
 
 ## 4.2 slave 
 ```bash
-
+export HCCL_BUFFSIZE=500
 export VLLM_ENABLE_MC2=1
 export VLLM_USE_V1=1
 export TASK_QUEUE_ENABLE=1
 export GLOO_SOCKET_IFNAME=enp48s3u1u1
 export TP_SOCKET_IFNAME=enp48s3u1u1
 export HCCL_SOCKET_IFNAME=enp48s3u1u1
-
-source /usr/local/Ascend/ascend-toolkit/set_env.sh
-source /usr/local/Ascend/nnal/atb/set_env.sh
 
 export ASCEND_LAUNCH_BLOCKING=0
 export VLLM_VERSION=0.9.0
@@ -123,7 +119,7 @@ vllm serve --model=$MODEL_PATH \
     --trust-remote-code \
     --port 8006 \
     -tp=1 \
-    --data-parallel-size 64 \
+    --data-parallel-size 32 \
     --data-parallel-size-local 16 \
     --data-parallel-rpc-port 8003 \
     --data-parallel-start-rank 16 \
@@ -137,7 +133,6 @@ vllm serve --model=$MODEL_PATH \
     --no-enable-prefix-caching \
     --additional-config '{"torchair_graph_config":{"enabled":true,"use_cached_graph":true,"graph_batch_sizes":[24]},"ascend_scheduler_config":{"enabled":true}}' \
     --gpu-memory-utilization 0.90
-
 ```
 
 
