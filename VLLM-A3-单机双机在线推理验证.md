@@ -58,61 +58,85 @@ vllm serve /mnt/nfs/weight/dsv3_w8a8 \
 # 4 双机启动 
 ## 4.1 master
 ```bash
-export HCCL_IF_IP=141.61.39.181
-export GLOO_SOCKET_IFNAME="enp48s3u1u1"
-export TP_SOCKET_IFNAME="enp48s3u1u1"
-export HCCL_SOCKET_IFNAME="enp48s3u1u1"
-export OMP_PROC_BIND=false
-export OMP_NUM_THREADS=100
+export VLLM_ENABLE_MC2=1
 export VLLM_USE_V1=1
+export TASK_QUEUE_ENABLE=1
+export GLOO_SOCKET_IFNAME=enp48s3u1u1
+export TP_SOCKET_IFNAME=enp48s3u1u1
+export HCCL_SOCKET_IFNAME=enp48s3u1u1
 
-vllm serve /mnt/nfs/weight/dsv3_w8a8 \
-  --host 0.0.0.0 \
-  --port 20002 \
-  --data-parallel-size 8 \
-  --data-parallel-size-local 4 \
-  --data-parallel-address 141.61.39.181 \
-  --data-parallel-rpc-port 13389 \
-  --tensor-parallel-size 4 \
-  --seed 1024 \
-  --served-model-name dsv3 \
-  --max-model-len 4096 \
-  --max-num-batched-tokens 4096 \
-  --enable-expert-parallel \
-  --trust-remote-code \
-  --gpu-memory-utilization 0.8  \
-  --additional-config '{"ascend_scheduler_config":{"enabled":true},"torchair_graph_config":{"enabled":true,"enable_multistream_shared_expert":false},"expert_tensor_parallel_size":1}'
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+source /usr/local/Ascend/nnal/atb/set_env.sh
 
+export ASCEND_LAUNCH_BLOCKING=0
+export VLLM_VERSION=0.9.0
+export VLLM_EXPERT_DISTRIBUTION_RECORDER_DIR=/home/export_load
+MODEL_PATH=/mnt/nfs/weight/dsv3_w8a8
+
+rm -rf .torchair_cache
+vllm serve --model=$MODEL_PATH \
+    --load-format=auto \
+    --quantization ascend \
+    --served-model-name auto \
+    --trust-remote-code \
+    --port 8006 \
+    -tp=1 \
+    --data-parallel-size 64 \
+    --data-parallel-size-local 16 \
+    --data-parallel-address 141.61.39.181 \
+    --data-parallel-rpc-port 8003 \
+    --trust-remote-code \
+    --enable-expert-parallel \
+    --max-num-seqs 24 \
+    --max-model-len 8192 \
+    --max-num-batched-tokens 8192 \
+    --block-size 128 \
+    --no-enable-prefix-caching \
+    --additional-config '{"torchair_graph_config":{"enabled":true,"use_cached_graph":true,"graph_batch_sizes":[24]},"ascend_scheduler_config":{"enabled":true}}' \
+    --gpu-memory-utilization 0.90
 ```
 
 ## 4.2 slave 
 ```bash
-export HCCL_IF_IP=141.61.39.185
-export GLOO_SOCKET_IFNAME="enp48s3u1u1"
-export TP_SOCKET_IFNAME="enp48s3u1u1"
-export HCCL_SOCKET_IFNAME="enp48s3u1u1"
-export OMP_PROC_BIND=false
-export OMP_NUM_THREADS=100
-export VLLM_USE_V1=1
 
-vllm serve /mnt/nfs/weight/dsv3_w8a8 \
-  --host 0.0.0.0 \
-  --port 20002 \
-  --headless \
-  --data-parallel-size 8 \
-  --data-parallel-size-local 4 \
-  --data-parallel-start-rank 4 \
-  --data-parallel-address 141.61.39.181 \
-  --data-parallel-rpc-port 13389 \
-  --tensor-parallel-size 4 \
-  --seed 1024 \
-  --served-model-name dsv3 \
-  --max-model-len 4096 \
-  --max-num-batched-tokens 4096 \
-  --enable-expert-parallel \
-  --trust-remote-code \
-  --gpu-memory-utilization 0.8  \
-  --additional-config '{"ascend_scheduler_config":{"enabled":true},"torchair_graph_config":{"enabled":true,"enable_multistream_shared_expert":false},"expert_tensor_parallel_size":1}'
+export VLLM_ENABLE_MC2=1
+export VLLM_USE_V1=1
+export TASK_QUEUE_ENABLE=1
+export GLOO_SOCKET_IFNAME=enp48s3u1u1
+export TP_SOCKET_IFNAME=enp48s3u1u1
+export HCCL_SOCKET_IFNAME=enp48s3u1u1
+
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+source /usr/local/Ascend/nnal/atb/set_env.sh
+
+export ASCEND_LAUNCH_BLOCKING=0
+export VLLM_VERSION=0.9.0
+export VLLM_EXPERT_DISTRIBUTION_RECORDER_DIR=/home/export_load
+MODEL_PATH=/mnt/nfs/weight/dsv3_w8a8
+
+rm -rf .torchair_cache
+vllm serve --model=$MODEL_PATH \
+    --headless \
+    --load-format=auto \
+    --quantization ascend \
+    --served-model-name auto \
+    --trust-remote-code \
+    --port 8006 \
+    -tp=1 \
+    --data-parallel-size 64 \
+    --data-parallel-size-local 16 \
+    --data-parallel-rpc-port 8003 \
+    --data-parallel-start-rank 16 \
+    --trust-remote-code \
+    --data-parallel-address 141.61.39.181 \
+    --enable-expert-parallel \
+    --max-num-seqs 24 \
+    --max-model-len 8192 \
+    --max-num-batched-tokens 8192 \
+    --block-size 128 \
+    --no-enable-prefix-caching \
+    --additional-config '{"torchair_graph_config":{"enabled":true,"use_cached_graph":true,"graph_batch_sizes":[24]},"ascend_scheduler_config":{"enabled":true}}' \
+    --gpu-memory-utilization 0.90
 
 ```
 
