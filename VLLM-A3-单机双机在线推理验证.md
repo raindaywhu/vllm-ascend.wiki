@@ -8,7 +8,7 @@ vllm-ascend: v0.9.1-dev
 ## 2.1 单接口请求
 ```bash
 curl -X POST -s http://141.61.39.181:8006/v1/completions -H "Content-Type: application/json" -d '{
-"model": "auto",
+"model": "dsv3",
 "prompt": "San Francisco is a",
 "max_tokens": 120,
 "temperature": 0
@@ -18,7 +18,7 @@ curl -X POST -s http://141.61.39.181:8006/v1/completions -H "Content-Type: appli
 ## 2.2 benchmark 
 ```bash
 cd vllm/benchmarks
-python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 10 --num-prompts 16 --ignore-eos --model auto --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 141.61.39.181 --port 8006 --endpoint /v1/completions --max-concurrency 16 --request-rate 64
+python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 10 --num-prompts 16 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 141.61.39.181 --port 8006 --endpoint /v1/completions --max-concurrency 16 --request-rate 64
 ```
 
 # 3 单机启动
@@ -75,7 +75,7 @@ MODEL_PATH=/mnt/nfs/weight/dsv3_w8a8
 
 rm -rf .torchair_cache
 vllm serve --model=$MODEL_PATH \
-    --load-format=auto \
+    --load-format=dsv3\
     --quantization ascend \
     --served-model-name auto \
     --trust-remote-code \
@@ -116,7 +116,7 @@ vllm serve --model=$MODEL_PATH \
     --headless \
     --load-format=auto \
     --quantization ascend \
-    --served-model-name auto \
+    --served-model-name dsv3\
     --trust-remote-code \
     --port 8006 \
     -tp=1 \
