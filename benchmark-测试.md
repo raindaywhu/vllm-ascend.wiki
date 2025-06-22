@@ -1,3 +1,38 @@
+EP 32
+
+cat bench_custom.sh 
+
+set -x
+REQ_RATE=10000
+
+总并发数 = max-num-seqs * dp
+MAX_CONCURRENCY=768
+
+总数据量
+NUM_PROMPTS=500
+
+MODEL=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
+WORKDIR=/mnt/deepseek/pengyu.zwg/scripts/EPLB/
+HOST_URL=http://0.0.0.0:8006
+data_name=test
+data_path=/mnt/deepseek/pengyu.zwg/scripts/EPLB/benchmarks/datas/gsm8k/${data_name}.jsonl
+
+pushd $WORKDIR
+python benchmarks/benchmark_serving.py \
+        --backend vllm \
+        --num-prompts $NUM_PROMPTS \
+        --trust-remote-code \
+        --model $MODEL \
+        --dataset-name gsm8k \
+        --served-model-name auto \
+        --request-rate 20 \
+        --dataset-path $data_path \
+        --request-rate $REQ_RATE \
+        --metric-percentiles 90  \
+        --base-url $HOST_URL \
+        --max-concurrency $MAX_CONCURRENCY
+popd
+
 #run master
 
 export VLLM_ENABLE_MC2=1
