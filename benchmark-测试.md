@@ -17,6 +17,12 @@ MODEL_PATH=/mnt/deepseek/DeepSeek-R1-W8A8-VLLM
 
 rm -rf .torchair_cache
 
+
+ --max-num-seqs 24  每个DP的最大请求数
+ --max-model-len 4096 每个请求的最大输入+输出长度
+ --max-num-batched-tokens 每个dp域的最大batch size
+ 
+
 vllm serve --model=$MODEL_PATH \
     --load-format=prefetch_auto \
     --quantization ascend \
