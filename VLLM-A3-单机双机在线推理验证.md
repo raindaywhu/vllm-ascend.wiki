@@ -11,6 +11,7 @@ curl -X POST -s http://141.61.39.181:8006/v1/completions -H "Content-Type: appli
 "model": "dsv3",
 "prompt": "San Francisco is a",
 "max_tokens": 120,
+"ignore_eos": true,
 "temperature": 0
 }'
 ``` 
