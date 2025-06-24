@@ -138,3 +138,10 @@ vllm serve --model=$MODEL_PATH \
 ```
 
 
+## 5 Dynamic EPLB 配置
+```
+--additional-config '{"dynamic_eplb":true}'
+self.num_iterations = 100 触发EPLB的迭代次数
+self.gate_eplb = True 只触发一次
+
+```
