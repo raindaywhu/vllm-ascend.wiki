@@ -6,9 +6,13 @@ online启动脚本
 
 
 `export HCCL_BUFFSIZE=500`
+
 `export HCCL_IF_IP=141.61.39.177`
+
 `export GLOO_SOCKET_IFNAME=enp48s3u1u1`
+
 `export TP_SOCKET_IFNAME=enp48s3u1u1`
+
 `export HCCL_SOCKET_IFNAME=enp48s3u1u1`
 
 `export VLLM_USE_V1=1`
