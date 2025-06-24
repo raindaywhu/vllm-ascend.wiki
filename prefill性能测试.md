@@ -5,10 +5,10 @@ online启动脚本
 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线
 ```
 export HCCL_BUFFSIZE=500
-export HCCL_IF_IP=141.61.39.177
-export GLOO_SOCKET_IFNAME=enp48s3u1u1
-export TP_SOCKET_IFNAME=enp48s3u1u1
-export HCCL_SOCKET_IFNAME=enp48s3u1u1
+export HCCL_IF_IP=xxxx
+export GLOO_SOCKET_IFNAME=xx
+export TP_SOCKET_IFNAME=xxx
+export HCCL_SOCKET_IFNAME=xx
 
 export VLLM_USE_V1=1
 export VLLM_ENABLE_MC2=1
