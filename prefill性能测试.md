@@ -40,6 +40,8 @@ vllm serve /mnt/nfs/weight/dsv3_w8a8 \
 ```
 
 benchmark命令：需要cd到vllm/benchmarks目录下
-`python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 1024 --random-output-len 1 --num-prompts 2048 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host xx.xx.xx.xx --port 8006 --endpoint /v1/completions --max-concurrency 8 --request-rate 64`
+```
+python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 1024 --random-output-len 1 --num-prompts 2048 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host xx.xx.xx.xx --port 8006 --endpoint /v1/completions --max-concurrency 8 --request-rate 64
+```
 
 跑benchmark前需要设置环境变量export VLLM_LOGGING_LEVEL=ERROR
