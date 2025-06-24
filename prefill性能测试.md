@@ -3,6 +3,7 @@
 
 online启动脚本
 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线
+
 `export HCCL_BUFFSIZE=500
 export HCCL_IF_IP=xx.xx.xx.xx
 export GLOO_SOCKET_IFNAME=yyyyy
