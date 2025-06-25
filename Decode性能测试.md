@@ -47,8 +47,10 @@ python3 benchmark_serving.py --backend vllm --dataset-name random --random-input
 跑benchmark前需要设置环境变量export VLLM_LOGGING_LEVEL=ERROR
 
 基线性能
+![图片3](https://github.com/user-attachments/assets/9a3b9438-9479-4b46-87ab-36269662c6dc)
 
 
 动态eplb性能
+![图片4](https://github.com/user-attachments/assets/b28cd392-22ef-410c-ad1d-93758e5a9609)
 
 
