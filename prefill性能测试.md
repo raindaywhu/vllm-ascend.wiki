@@ -2,7 +2,7 @@ vllm_ascend代码中有如下配置需要修改，修改点在/vllm-ascend/vllm_
 ```policy_type = 1```
 
 online启动脚本
-脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线
+脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线（注：在有条件的情况下，基线应选一套不包含动态eplb合入的代码）
 ```
 export HCCL_BUFFSIZE=500
 export HCCL_IF_IP=xxxx
