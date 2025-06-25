@@ -1,5 +1,5 @@
-代码中有如下配置需要修改，集中在/vllm-ascend/vllm_ascend/eplb/eplb_updator.py
-其中80行policy_type = 4其余保持默认即可
+vllm_ascend代码中有如下配置需要修改，修改点在/vllm-ascend/vllm_ascend/eplb/eplb_updator.py，其中80行作如下修改
+```policy_type = 4```
 
 online启动脚本
 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线
@@ -52,4 +52,6 @@ python3 benchmark_serving.py --backend vllm --dataset-name random --random-input
 
 eplb性能：
 
-![图片2](https://github.com/user-attachments/assets/7eaccf37-0115-4744-8bc7-8d9d04a382c5)
+![图片2]
+![image](https://github.com/user-attachments/assets/4eb279e9-d01d-42f2-b8a1-c6f6b23c7254)
+
