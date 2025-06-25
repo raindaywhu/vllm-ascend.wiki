@@ -1,5 +1,5 @@
 vllm_ascend代码中有如下配置需要修改，修改点在/vllm-ascend/vllm_ascend/eplb/eplb_updator.py，其中80行作如下修改
-```policy_type = 4```
+```policy_type = 1```
 
 online启动脚本
 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线
