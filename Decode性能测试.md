@@ -4,7 +4,7 @@ self.num_iterations: torch.int64 = 1000
 policy_type = 1
 ```
 
-online启动脚本 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线
+online启动脚本 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线（注：在有条件的情况下，基线应选一套不包含动态eplb合入的代码）
 ```
 export HCCL_BUFFSIZE=500
 export HCCL_IF_IP=xxxx
@@ -45,3 +45,10 @@ benchmark命令：需要cd到vllm/benchmarks目录下
 python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 16 --random-output-len 2048 --num-prompts 100 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host xx.xx.xx.xx --port 8006 --endpoint /v1/completions --max-concurrency 500 --request-rate 500
 ```
 跑benchmark前需要设置环境变量export VLLM_LOGGING_LEVEL=ERROR
+
+基线性能
+
+
+动态eplb性能
+
+
