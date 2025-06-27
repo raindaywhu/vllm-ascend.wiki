@@ -145,3 +145,17 @@ self.num_iterations = 100 触发EPLB的迭代次数
 self.gate_eplb = True 只触发一次
 
 ```
+
+## 6 专家热度查询接口
+## 6.1 接口
+```bash 
+curl -i http://141.61.39.181:8006/get_expert_load -o aa.json
+```
+
+## 7 热度统计周期更新
+```bash
+curl -X POST \
+  http://141.61.39.181:8006/update_expert_load_statistical_period \
+  -H "Content-Type: application/json" \
+  -d '{"num_expert_load_gather": "2", "num_iterations": "3"}'
+```
