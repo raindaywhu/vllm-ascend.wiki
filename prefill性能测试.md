@@ -57,8 +57,6 @@ python3 benchmark_serving.py --backend vllm --dataset-name random --random-input
 
 eplb性能：
 
-![image](https://github.com/user-attachments/assets/4eb279e9-d01d-42f2-b8a1-c6f6b23c7254)
-
 ![图片3](https://github.com/user-attachments/assets/fedb6f7b-9b1e-47d1-bff8-b2e21eb53962)
 
 ![图片4](https://github.com/user-attachments/assets/8cf98dc5-e070-4771-ae30-d3df4edd7402)
