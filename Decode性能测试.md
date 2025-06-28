@@ -23,13 +23,13 @@ rm -rf ./dynamo_*
 
 vllm serve /mnt/nfs/weight/dsv3_w8a8 \
   --host 0.0.0.0 \
-  --port 6006 \
+  --port 9106 \
   --data-parallel-size 4  \
   --data-parallel-size-local 4 \
-  --data-parallel-address 141.61.39.177 \
+  --data-parallel-address $HCCL_IF_IP \
   --no-enable-prefix-caching \
   --data-parallel-rpc-port 13366 \
-  --max-num-seqs 64 \
+  --max-num-seqs 32 \
   --quantization ascend \
   --tensor-parallel-size 4 \
   --served-model-name dsv3 \
@@ -38,21 +38,22 @@ vllm serve /mnt/nfs/weight/dsv3_w8a8 \
   --trust-remote-code \
   --enable_expert_parallel \
   --gpu-memory-utilization 0.9 \
-  --additional-config '{"ascend_scheduler_config":{"enabled":true},"torchair_graph_config":{"enabled":true, "enable_multistream_moe":false, "use_cached_graph":false},"dynamic_eplb":true}'
+  --additional-config '{"ascend_scheduler_config":{"enabled":true},"torchair_graph_config":{"graph_size":32,"enabled":true, "enable_multistream_moe":false, "use_cached_graph":false},"dynamic_eplb":true}'
 ```
 benchmark命令：需要cd到vllm/benchmarks目录下
 ```
-python3 benchmark_serving.py --backend vllm --dataset-name random --random-input-len 16 --random-output-len 2048 --num-prompts 100 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host xx.xx.xx.xx --port 8006 --endpoint /v1/completions --max-concurrency 500 --request-rate 500
+python3 /mnt/nfs/c00507245/vllm/benchmarks/benchmark_serving.py --backend vllm --dataset-name random --random-input-len 16 --random-output-len 1024 --num-prompts 256 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host 0.0.0.0 --port 9106 --endpoint /v1/completions --max-concurrency 500 --request-rate 500 --temperature 0 --seed 1000
 ```
 跑benchmark前需要设置环境变量export VLLM_LOGGING_LEVEL=ERROR
 
 基线性能
 
-![图片3](https://github.com/user-attachments/assets/9a3b9438-9479-4b46-87ab-36269662c6dc)
+![image](https://github.com/user-attachments/assets/57088edc-06e5-4166-8440-c941cd3c18b5)
 
 
 动态eplb性能
 
-![图片4](https://github.com/user-attachments/assets/b28cd392-22ef-410c-ad1d-93758e5a9609)
+![image](https://github.com/user-attachments/assets/509a9823-2bf8-4686-bf20-999d001ba705)
+
 
 
