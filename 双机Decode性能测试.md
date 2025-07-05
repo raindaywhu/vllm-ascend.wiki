@@ -5,6 +5,7 @@ policy_type = 1
 ```
 
 主节点online启动脚本 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线（注：在有条件的情况下，基线应选一套不包含动态eplb合入的代码）
+注意：脚本中注释的地方需要根据实际执行环境去配置，网卡号可通过ifconfig命令查到
 ```
 export HCCL_BUFFSIZE=500
 export HCCL_IF_IP= #主节点IP
@@ -23,7 +24,7 @@ rm -rf /root/ascend/log/debug/plog/plog-*
 rm -rf ./.torchair_cache/
 rm -rf ./dynamo_*
 
-vllm serve /mnt/nfs/weight/dsv3_w8a8 \
+vllm serve # 模型权重路径 \
   --host #主节点IP \
   --port 9106 \
   --data-parallel-size 8  \
@@ -44,6 +45,7 @@ vllm serve /mnt/nfs/weight/dsv3_w8a8 \
 ```
 
 从节点online启动脚本 脚本中，"dynamic_eplb":true 选项为true/false分别对应于动态eplb和基线（注：在有条件的情况下，基线应选一套不包含动态eplb合入的代码）
+注意：脚本中注释的地方需要根据实际执行环境去配置，网卡号可通过ifconfig命令查到
 ```
 export HCCL_BUFFSIZE=500
 export HCCL_IF_IP= #从节点IP
@@ -62,7 +64,7 @@ rm -rf /root/ascend/log/debug/plog/plog-*
 rm -rf ./.torchair_cache/
 rm -rf ./dynamo_*
 
-vllm serve /mnt/nfs/weight/dsv3_w8a8 \
+vllm serve # 模型权重路径 \
   --host #从节点IP \
   --headless \
   --port 9106 #端口号要和主节点设的一致\
