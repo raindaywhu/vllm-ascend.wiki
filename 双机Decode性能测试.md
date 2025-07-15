@@ -90,7 +90,7 @@ vllm serve # 模型权重路径 \
 
 benchmark命令：
 ```
-python3 /vllm路径/benchmarks/benchmark_serving.py --backend vllm --dataset-name random --random-input-len 16 --random-output-len 1024 --num-prompts 256 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host #主节点IP地址 --port 9106 --endpoint /v1/completions --max-concurrency 1024  --temperature 0 --seed 1000
+python3 /vllm路径/benchmarks/benchmark_serving.py --backend vllm --dataset-name random --random-input-len 128 --random-output-len 1024 --num-prompts 256 --ignore-eos --model dsv3 --tokenizer /mnt/nfs/weight/dsv3_w8a8 --host #主节点IP地址 --port 9106 --endpoint /v1/completions --max-concurrency 1024  --temperature 0 --seed 1000
 ```
 
 基线性能
