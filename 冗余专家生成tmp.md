@@ -40,3 +40,4 @@ if __name__ == "__main__":
     random_generation(n_layers, n_experts, 0, card_num, n_redundant, output)
 
 ```
+数据
