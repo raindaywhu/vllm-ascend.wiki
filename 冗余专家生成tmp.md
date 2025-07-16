@@ -43,7 +43,7 @@ if __name__ == "__main__":
 数据
 <html>
 <body>
-<!--StartFragment--><div class="doc-table-edit-scorll" data-vt-id="bdn99xet" style="box-sizing: border-box; margin: 0px; padding: 0px; color: rgba(0, 0, 0, 0.65); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, &quot;Noto Sans&quot;, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="slimScrollBar" style="box-sizing: border-box; margin: 0px; padding: 0px; clear: both; overflow: auto; color: rgb(73, 73, 73);">
+<!--StartFragment--><!-- x-tinymce/html --><div class="doc-table-edit-scorll" data-vt-id="bdn99xet">
 4机 |   | TPOT-MEAN | TPOT-P90 | TPOT-P99 | TTFT-MEAN | num-prompts | max-concurrency | output-seq | rate
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 custom2 | basic | 142.50 | 146.18 | 149.97 | 4430.22 | 256 | 128 | 1000 | 10k
@@ -52,6 +52,6 @@ eplb-64-64 | 135.36 | 136.38 | 141.42 | 3489.66 | 256 | 128 | 1000 | 10k
 137.55 | 142.76 | 145.23 | 4755.55
 eplb-without-64-64 | 134.97 | 137.97 | 141.65 | 4159.96 | 256 | 128 | 1000 | 10k
 
-</div></div><p data-vt-id="06g2guov" style="box-sizing: border-box; margin: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px !important; padding-left: 0px; line-height: 1.75; font-size: 16px; color: rgb(73, 73, 73); font-family: &quot;Huawei Sans&quot;; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">eplb-without指 禁用prefill热度采集</p><!--EndFragment-->
+</div><p data-vt-id="06g2guov">eplb-without指 禁用prefill热度采集</p><!--EndFragment-->
 </body>
 </html>
