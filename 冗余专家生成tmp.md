@@ -40,18 +40,3 @@ if __name__ == "__main__":
     random_generation(n_layers, n_experts, 0, card_num, n_redundant, output)
 
 ```
-数据
-<html>
-<body>
-<!--StartFragment--><!-- x-tinymce/html --><div class="doc-table-edit-scorll" data-vt-id="bdn99xet">
-4机 |   | TPOT-MEAN | TPOT-P90 | TPOT-P99 | TTFT-MEAN | num-prompts | max-concurrency | output-seq | rate
--- | -- | -- | -- | -- | -- | -- | -- | -- | --
-custom2 | basic | 142.50 | 146.18 | 149.97 | 4430.22 | 256 | 128 | 1000 | 10k
-eplb-0-64 | 140.83 | 141.40 | 146.91 | 7621.05 | 256 | 128 | 1000 | 10k
-eplb-64-64 | 135.36 | 136.38 | 141.42 | 3489.66 | 256 | 128 | 1000 | 10k
-137.55 | 142.76 | 145.23 | 4755.55
-eplb-without-64-64 | 134.97 | 137.97 | 141.65 | 4159.96 | 256 | 128 | 1000 | 10k
-
-</div><p data-vt-id="06g2guov">eplb-without指 禁用prefill热度采集</p><!--EndFragment-->
-</body>
-</html>
